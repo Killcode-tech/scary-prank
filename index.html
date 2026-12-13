@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080707">
+  <meta name="description" content="A self-contained, atmospheric horror prank. Dare to look?">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='20' fill='%23080707'/%3E%3Ctext x='20' y='28' text-anchor='middle' font-size='28' fill='%23ed2438'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+  <title>SCARY PRANK — Don't Look Behind You</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #080707;
+      --panel: #100d0d;
+      --red: #b40e20;
+      --bright-red: #ed2438;
+      --muted: #9c8989;
+      --white: #f3eaea;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { min-width: 320px; min-height: 100%; background: var(--ink); }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 50% 49%, rgba(80, 8, 15, .16), transparent 49%),
+        radial-gradient(ellipse at 50% 110%, rgba(65, 8, 13, .2), transparent 55%),
+        var(--ink);
+      color: var(--white);
+      font-family: var(--sans);
+    }
+
+    body::before {
+      position: fixed;
+      z-index: 5;
+      pointer-events: none;
+      content: "";
+      inset: 0;
+      opacity: .14;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.23'/%3E%3C/svg%3E");
+      mix-blend-mode: screen;
+    }
+
+    button { font: inherit; }
+
+    .page {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: 28px clamp(20px, 6vw, 82px) 20px;
+      isolation: isolate;
+    }
+
+    .topbar, .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: #e8dede;
+      font-size: .73rem;
+      font-weight: 750;
+      letter-spacing: .2em;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 29px;
+      height: 29px;
+      place-items: center;
+      border: 1px solid rgba(202, 25, 45, .55);
+      border-radius: 50%;
+      color: var(--bright-red);
+      font-size: 15px;
+      box-shadow: 0 0 20px rgba(181, 11, 33, .13);
+    }
+
+    .sound-button {
+      display: inline-flex;
+      min-height: 42px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 14px;
+      border: 1px solid rgba(211, 190, 190, .16);
+      border-radius: 2px;
+      background: rgba(15, 13, 13, .7);
+      color: #c7b9b9;
+      cursor: pointer;
+      font-size: .69rem;
+      font-weight: 650;
+      letter-spacing: .12em;
+      transition: border-color .2s, color .2s, background .2s;
+    }
+
+    .sound-button:hover, .sound-button:focus-visible {
+      border-color: rgba(237, 36, 56, .65);
+      color: white;
+    }
+
+    .sound-button:focus-visible, .dare-button:focus-visible, .replay-button:focus-visible {
+      outline: 2px solid #ff6472;
+      outline-offset: 4px;
+    }
+
+    .sound-icon { width: 16px; height: 16px; }
+
+    main {
+      display: grid;
+      flex: 1;
+      align-content: center;
+      justify-items: center;
+      padding: 48px 0 54px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 27px;
+      color: #b8a5a5;
+      font-size: .65rem;
+      font-weight: 650;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before, .eyebrow::after {
+      width: 24px;
+      height: 1px;
+      background: rgba(178, 26, 42, .62);
+      content: "";
+    }
+
+    h1 {
+      max-width: 900px;
+      margin: 0;
+      color: #f2e9e9;
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 8.6vw, 7rem);
+      font-weight: 400;
+      letter-spacing: .075em;
+      line-height: 1.02;
+      text-shadow: 0 0 38px rgba(171, 13, 34, .2);
+      animation: haunted 5.2s ease-in-out infinite;
+    }
+
+    .headline-red { color: #c51b2c; }
+
+    .intro {
+      max-width: 390px;
+      margin: 24px 20px 34px;
+      color: #a89898;
+      font-family: var(--serif);
+      font-size: clamp(.98rem, 2.5vw, 1.12rem);
+      font-style: italic;
+      line-height: 1.7;
+    }
+
+    .dare-button, .replay-button, .close-button {
+      position: relative;
+      display: inline-flex;
+      min-height: 58px;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 0 29px;
+      border: 1px solid rgba(218, 35, 54, .82);
+      border-radius: 2px;
+      background: linear-gradient(110deg, #8e0b1c, #b61226 52%, #8e0b1c);
+      box-shadow: 0 0 35px rgba(166, 9, 29, .16), inset 0 0 16px rgba(255, 91, 104, .09);
+      color: #fff1f1;
+      cursor: pointer;
+      font-size: .74rem;
+      font-weight: 750;
+      letter-spacing: .2em;
+      transition: transform .2s, box-shadow .2s, filter .2s;
+    }
+
+    .dare-button::after {
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(255, 230, 230, .11);
+      content: "";
+      pointer-events: none;
+    }
+
+    .dare-button:hover, .replay-button:hover, .close-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 44px rgba(199, 13, 39, .31);
+      filter: brightness(1.13);
+    }
+
+    .button-arrow { font-size: 1rem; transition: transform .2s; }
+    .dare-button:hover .button-arrow { transform: translateX(4px); }
+
+    .hint {
+      margin: 15px 0 0;
+      color: #766969;
+      font-size: .65rem;
+      letter-spacing: .12em;
+    }
+
+    .footer {
+      padding-top: 17px;
+      border-top: 1px solid rgba(218, 194, 194, .09);
+      color: #786b6b;
+      font-size: .61rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .footer-warning { display: inline-flex; align-items: center; gap: 7px; }
+    .footer-warning span { color: #aa2632; }
+
+    .scare {
+      position: fixed;
+      z-index: 10;
+      display: grid;
+      visibility: hidden;
+      overflow-y: auto;
+      place-items: center;
+      padding: 24px 18px;
+      background:
+        radial-gradient(ellipse at center, rgba(89, 0, 10, .93) 0%, rgba(23, 0, 3, .98) 50%, #050303 100%);
+      opacity: 0;
+      inset: 0;
+      transition: opacity .16s ease, visibility .16s;
+    }
+
+    .scare.is-active { visibility: visible; opacity: 1; }
+
+    .scare-content {
+      display: grid;
+      justify-items: center;
+      width: min(100%, 550px);
+      text-align: center;
+    }
+
+    .ghost {
+      width: min(66vw, 330px);
+      max-height: 42svh;
+      margin: 0 auto 6px;
+      overflow: visible;
+      filter: drop-shadow(0 0 24px rgba(255, 220, 220, .16)) drop-shadow(0 0 60px rgba(207, 9, 31, .3));
+      transform: scale(.88);
+      transition: transform .26s cubic-bezier(.15, .8, .2, 1.25);
+    }
+
+    .scare.is-active .ghost { transform: scale(1); }
+
+    .scare-title {
+      margin: 7px 0 24px;
+      color: #f4eaea;
+      font-family: var(--serif);
+      font-size: clamp(2.1rem, 8vw, 4.7rem);
+      font-weight: 700;
+      letter-spacing: .055em;
+      line-height: 1.02;
+      text-shadow: 0 0 18px rgba(232, 10, 34, .48);
+      animation: title-flicker 2.8s steps(1, end) infinite;
+    }
+
+    .scare-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .replay-button, .close-button {
+      min-height: 49px;
+      padding: 0 23px;
+      background: rgba(17, 7, 9, .88);
+      font-size: .69rem;
+    }
+
+    .screen-flash {
+      position: fixed;
+      z-index: 9;
+      visibility: hidden;
+      pointer-events: none;
+      background: rgba(180, 0, 20, .22);
+      opacity: 0;
+      inset: 0;
+    }
+
+    .screen-flash.is-flashing { visibility: visible; animation: flash .72s ease-out both; }
+    .shake { animation: shake .42s cubic-bezier(.36, .07, .19, .97) both; }
+
+    @keyframes haunted {
+      0%, 88%, 92%, 100% { opacity: 1; filter: none; transform: translateX(0); }
+      89% { opacity: .76; filter: blur(.7px); transform: translateX(2px); }
+      90% { opacity: .96; transform: translateX(-2px); }
+      91% { opacity: .8; filter: blur(.3px); transform: translateX(1px); }
+    }
+
+    @keyframes title-flicker {
+      0%, 94%, 96%, 99%, 100% { opacity: 1; }
+      95%, 98% { opacity: .63; }
+    }
+
+    @keyframes shake {
+      10%, 90% { transform: translate3d(-2px, 0, 0); }
+      20%, 80% { transform: translate3d(4px, 1px, 0); }
+      30%, 50%, 70% { transform: translate3d(-6px, -1px, 0); }
+      40%, 60% { transform: translate3d(6px, 1px, 0); }
+    }
+
+    @keyframes flash {
+      0% { opacity: 0; }
+      15% { opacity: 1; }
+      36% { opacity: .18; }
+      57% { opacity: .75; }
+      100% { opacity: 0; }
+    }
+
+    @media (max-width: 520px) {
+      .page { padding: 19px 19px 15px; }
+      .brand { gap: 8px; font-size: .65rem; letter-spacing: .16em; }
+      .brand-mark { width: 26px; height: 26px; }
+      .sound-button { min-height: 39px; padding: 0 10px; font-size: .61rem; }
+      main { padding: 48px 0 54px; }
+      .eyebrow { margin-bottom: 23px; font-size: .58rem; letter-spacing: .2em; }
+      .eyebrow::before, .eyebrow::after { width: 16px; }
+      .intro { max-width: 310px; margin-top: 20px; margin-bottom: 29px; }
+      .dare-button { min-height: 56px; padding: 0 20px; font-size: .66rem; letter-spacing: .16em; }
+      .footer { align-items: flex-start; font-size: .54rem; letter-spacing: .07em; }
+      .footer-warning { max-width: 150px; text-align: right; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page" id="page">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span> NIGHTMARE STUDIOS</div>
+      <button class="sound-button" id="soundButton" type="button" aria-pressed="false" aria-label="Turn creepy background sound on">
+        <svg class="sound-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M3 8v4h3l4 3V5L6 8H3Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M13 7.2a4 4 0 0 1 0 5.6M15.5 5a7.1 7.1 0 0 1 0 10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+        <span id="soundLabel">SOUND OFF</span>
+      </button>
+    </header>
+
+    <main>
+      <p class="eyebrow">A little fear never hurt</p>
+      <h1>DON'T LOOK<br><span class="headline-red">BEHIND YOU</span></h1>
+      <p class="intro">Some things are better left unseen.<br>Are you sure you want to find out?</p>
+      <button class="dare-button" id="dareButton" type="button">
+        OPEN IF YOU DARE <span class="button-arrow" aria-hidden="true">→</span>
+      </button>
+      <p class="hint">Best experienced with the lights off</p>
+    </main>
+
+    <footer class="footer">
+      <span>SCARY PRANK <span aria-hidden="true">·</span> EST. AFTER DARK</span>
+      <span class="footer-warning"><span aria-hidden="true">✦</span> No cameras. No tricks. Just a scare.</span>
+    </footer>
+  </div>
+
+  <div class="screen-flash" id="screenFlash" aria-hidden="true"></div>
+  <section class="scare" id="scare" role="dialog" aria-modal="true" aria-labelledby="scareTitle" aria-hidden="true">
+    <div class="scare-content">
+      <svg class="ghost" viewBox="0 0 320 340" role="img" aria-label="A ghostly pale face with hollow eyes and a dark open mouth">
+        <defs>
+          <radialGradient id="face" cx="48%" cy="35%" r="67%">
+            <stop offset="0" stop-color="#fffafa"/>
+            <stop offset=".58" stop-color="#ded2d1"/>
+            <stop offset="1" stop-color="#867777"/>
+          </radialGradient>
+          <radialGradient id="eye" cx="50%" cy="48%" r="65%">
+            <stop offset="0" stop-color="#020101"/>
+            <stop offset=".72" stop-color="#100608"/>
+            <stop offset="1" stop-color="#4c1119"/>
+          </radialGradient>
+          <filter id="blur"><feGaussianBlur stdDeviation="3"/></filter>
+        </defs>
+        <path d="M160 13C86 13 40 77 45 156c2 35-13 65-10 89 3 21 20 31 34 14 9 23 25 28 41 8 12 23 31 23 46 2 15 21 34 21 47-2 17 20 34 15 42-9 20 17 36 4 36-20 1-28-12-47-10-86 5-78-36-139-111-139Z" fill="url(#face)" stroke="#b7a6a6" stroke-width="2"/>
+        <path d="M69 145c-3-26 13-54 39-55 23-1 35 27 27 50-7 19-25 34-43 30-13-3-21-12-23-25Z" fill="url(#eye)"/>
+        <path d="M185 140c-3-25 13-52 37-51 25 1 35 29 26 52-7 18-24 31-42 27-12-3-20-13-21-28Z" fill="url(#eye)"/>
+        <ellipse cx="106" cy="127" rx="5" ry="8" fill="#a9001c" opacity=".8" filter="url(#blur)"/>
+        <ellipse cx="223" cy="125" rx="5" ry="8" fill="#a9001c" opacity=".8" filter="url(#blur)"/>
+        <path d="M141 169c6-11 13-14 19-3 6-12 15-10 19 2l-5 25-13 10-14-10-6-24Z" fill="#827171" opacity=".65"/>
+        <ellipse cx="161" cy="243" rx="35" ry="48" fill="#16080a"/>
+        <path d="M136 235c13 8 38 8 51-1M140 263c12 7 28 7 40 0" fill="none" stroke="#67434a" stroke-width="3" opacity=".7"/>
+        <path d="M69 196c9 12 11 25 8 41m165-39c-9 11-11 24-8 39" fill="none" stroke="#b1001d" stroke-width="3" opacity=".55"/>
+        <path d="M95 72c16-16 38-23 59-22m16 0c22 2 39 11 54 27" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".22"/>
+      </svg>
+      <h2 class="scare-title" id="scareTitle">I AM WATCHING YOU!</h2>
+      <div class="scare-actions">
+        <button class="replay-button" id="replayButton" type="button">↻ &nbsp; REPLAY THE SCARE</button>
+        <button class="close-button" id="closeButton" type="button">CLOSE</button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (() => {
+      const page = document.getElementById("page");
+      const scare = document.getElementById("scare");
+      const flash = document.getElementById("screenFlash");
+      const dareButton = document.getElementById("dareButton");
+      const replayButton = document.getElementById("replayButton");
+      const closeButton = document.getElementById("closeButton");
+      const soundButton = document.getElementById("soundButton");
+      const soundLabel = document.getElementById("soundLabel");
+      let audioContext;
+      let droneGain;
+      let soundEnabled = false;
+      let flashTimer;
+      let previousFocus;
+
+      function startDrone() {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) {
+          soundLabel.textContent = "SOUND UNAVAILABLE";
+          soundButton.setAttribute("aria-label", "Sound is unavailable in this browser");
+          soundButton.disabled = true;
+          return false;
+        }
+        try {
+          audioContext = audioContext || new AudioContext();
+          if (audioContext.state === "suspended") audioContext.resume();
+          if (!droneGain) {
+            const low = audioContext.createOscillator();
+            const high = audioContext.createOscillator();
+            const lowGain = audioContext.createGain();
+            const highGain = audioContext.createGain();
+            const master = audioContext.createGain();
+            low.type = "sine";
+            high.type = "triangle";
+            low.frequency.value = 49;
+            high.frequency.value = 73.4;
+            high.detune.value = -9;
+            lowGain.gain.value = .7;
+            highGain.gain.value = .24;
+            master.gain.value = 0;
+            low.connect(lowGain).connect(master);
+            high.connect(highGain).connect(master);
+            master.connect(audioContext.destination);
+            low.start();
+            high.start();
+            droneGain = master;
+          }
+          droneGain.gain.cancelScheduledValues(audioContext.currentTime);
+          droneGain.gain.setTargetAtTime(.035, audioContext.currentTime, .35);
+          return true;
+        } catch (error) {
+          soundLabel.textContent = "SOUND UNAVAILABLE";
+          soundButton.setAttribute("aria-label", "Sound is unavailable in this browser");
+          soundButton.disabled = true;
+          return false;
+        }
+      }
+
+      function stopDrone() {
+        if (!audioContext || !droneGain) return;
+        droneGain.gain.cancelScheduledValues(audioContext.currentTime);
+        droneGain.gain.setTargetAtTime(0, audioContext.currentTime, .12);
+      }
+
+      function playSting() {
+        if (!soundEnabled || !audioContext) return;
+        try {
+          const oscillator = audioContext.createOscillator();
+          const gain = audioContext.createGain();
+          oscillator.type = "sawtooth";
+          oscillator.frequency.setValueAtTime(180, audioContext.currentTime);
+          oscillator.frequency.exponentialRampToValueAtTime(48, audioContext.currentTime + .8);
+          gain.gain.setValueAtTime(.0001, audioContext.currentTime);
+          gain.gain.exponentialRampToValueAtTime(.09, audioContext.currentTime + .04);
+          gain.gain.exponentialRampToValueAtTime(.0001, audioContext.currentTime + 1.1);
+          oscillator.connect(gain).connect(audioContext.destination);
+          oscillator.start();
+          oscillator.stop(audioContext.currentTime + 1.12);
+        } catch (error) {
+          stopDrone();
+          soundEnabled = false;
+          soundButton.setAttribute("aria-pressed", "false");
+          soundLabel.textContent = "SOUND OFF";
+        }
+      }
+
+      function triggerScare() {
+        if (!scare.classList.contains("is-active")) previousFocus = document.activeElement;
+        scare.classList.add("is-active");
+        scare.setAttribute("aria-hidden", "false");
+        page.classList.remove("shake");
+        flash.classList.remove("is-flashing");
+        void page.offsetWidth;
+        page.classList.add("shake");
+        flash.classList.add("is-flashing");
+        clearTimeout(flashTimer);
+        flashTimer = setTimeout(() => flash.classList.remove("is-flashing"), 800);
+        playSting();
+        replayButton.focus({ preventScroll: true });
+      }
+
+      function replay() {
+        scare.classList.remove("is-active");
+        scare.setAttribute("aria-hidden", "true");
+        page.classList.remove("shake");
+        flash.classList.remove("is-flashing");
+        if (previousFocus && typeof previousFocus.focus === "function") {
+          previousFocus.focus({ preventScroll: true });
+        } else {
+          dareButton.focus({ preventScroll: true });
+        }
+      }
+
+      soundButton.addEventListener("click", () => {
+        if (soundEnabled) {
+          soundEnabled = false;
+          stopDrone();
+          soundLabel.textContent = "SOUND OFF";
+          soundButton.setAttribute("aria-label", "Turn creepy background sound on");
+          soundButton.setAttribute("aria-pressed", "false");
+        } else {
+          soundEnabled = startDrone();
+          soundLabel.textContent = soundEnabled ? "SOUND ON" : "SOUND UNAVAILABLE";
+          soundButton.setAttribute("aria-label", soundEnabled ? "Turn creepy background sound off" : "Sound is unavailable in this browser");
+          soundButton.setAttribute("aria-pressed", String(soundEnabled));
+        }
+      });
+
+      dareButton.addEventListener("click", triggerScare);
+      replayButton.addEventListener("click", triggerScare);
+      closeButton.addEventListener("click", replay);
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && scare.classList.contains("is-active")) replay();
+      });
+    })();
+  </script>
+</body>
+</html>
